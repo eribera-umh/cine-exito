@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Camino de Adelaida - Barrido Continuo 1:1 Actualizado</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --ancho-escena: 100vw;
+            --total-escenas: 7;
+            --borde-grueso: 8px solid black;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #111;
+        }
+
+        .visor-camara {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .mural-completo {
+            display: flex;
+            width: calc(var(--ancho-escena) * var(--total-escenas));
+            height: 100vh;
+            position: relative;
+            will-change: transform;
+            
+            background-image: url('Fondo.png'); 
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: left center;
+        }
+
+        .escena {
+            position: relative;
+            width: var(--ancho-escena);
+            height: 100vh;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .cuadro-texto {
+            background: white;
+            border: var(--borde-grueso);
+            padding: 35px;
+            margin-left: 5vw;
+            max-width: 400px;
+            z-index: 10;
+            position: relative;
+            box-shadow: 12px 12px 0px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .cuadro-texto p {
+            margin: 0;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: black;
+            font-weight: bold;
+        }
+
+        .capa-imagenes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .img-estatica {
+            position: absolute;
+            height: auto;
+        }
+
+        /* Posiciones Escritorio */
+        .adelaida { right: 8%; bottom: 5%; max-height: 70vh; z-index: 2; } /* z-index asegurado por encima del decorado */
+        .decorado { right: 12%; top: 10%; max-height: 85vh; z-index: 1; }
+        .titulo-img { left: 45%; top: 10%; max-height: 20vh; z-index: 2; }
+
+        /* NUEVA CLASE: Decorados continuos (Escenas 5, 6 y 7) */
+        .decorado-continuo {
+            position: absolute;
+            left: 0;
+            bottom: 5%; /* Misma línea base que el resto */
+            width: 100%; /* Obliga a tocar los bordes exactos de la escena */
+            height: 85vh; 
+            object-fit: cover; /* Evita huecos blancos o deformaciones */
+            object-position: bottom center; /* Los mantiene pegados al suelo */
+            z-index: 1; /* Por debajo de Adelaida */
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --borde-grueso: 4px solid black;
+                --ancho-escena: 200vw;
+            }
+            .escena { align-items: flex-start; padding-top: 8vh; }
+            .capa-imagenes { width: 100vw; }
+            .cuadro-texto {
+                margin-left: 10vw;
+                margin-right: 10vw;
+                width: 80vw;
+                max-width: none;
+                box-sizing: border-box;
+            }
+            .adelaida, .decorado, .titulo-img {
+                right: auto;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .adelaida { max-height: 45vh; bottom: 5%; }
+            .decorado { max-height: 50vh; bottom: 5%; top: auto; }
+            .titulo-img { bottom: 10%; max-height: 12vh; top: auto; }
+            
+            /* Ajuste de altura en móvil para los decorados continuos */
+            .decorado-continuo {
+                height: 50vh;
+                bottom: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="visor-camara">
+        <div class="mural-completo">
+            
+            <section class="escena">
+                <div class="cuadro-texto"><p>Adelaida acaba de dirigir su primer cortometraje, después de mucho esfuerzo sabe que ha hecho un gran trabajo...</p></div>
+                <div class="capa-imagenes">
+                    <img src="Adelaida_Escena1.png" class="img-estatica adelaida" alt="Adelaida 1">
+                    <img src="Título.png" class="img-estatica titulo-img" alt="Título">
+                </div>
+            </section>
+
+            <section class="escena">
+                <div class="cuadro-texto"><p>Para empezar, quiere entrar en la industria y, para ello, va a recorrer el circuito de festivales de prestigio...</p></div>
+                <div class="capa-imagenes">
+                    <img src="Decorado_Escena2_junto.png" class="img-estatica decorado" alt="Decorado 2 Unido">
+                </div>
+            </section>
+
+            <section class="escena">
+                <div class="cuadro-texto"><p>El éxito comienza a cuantificarse con la obtención del primer premio en algunos de esos certámenes...</p></div>
+                <div class="capa-imagenes">
+                    <img src="Decorado_Escena3_junto.png" class="img-estatica decorado" alt="Decorado 3 Unido">
+                </div>
+            </section>
+
+            <section class="escena">
+                <div class="cuadro-texto"><p>Los festivales no son solo alfombras rojas, son el lugar donde las ideas se vuelven realidad...</p></div>
+                <div class="capa-imagenes">
+                    <img src="Decorado2_Escena4_junto.png" class="img-estatica decorado" alt="Decorado 4 Unido">
+                </div>
+            </section>
+
+            <section class="escena">
+                <div class="cuadro-texto"><p>En el cine, establecerse significa pasar de la periferia al centro de la industria (la Academia)...</p></div>
+                <div class="capa-imagenes">
+                    <img src="Decorado_Escena5.png" class="img-estatica decorado-continuo" alt="Decorado 5 Continuo">
+                    <img src="Adelaida_Escena5.png" class="img-estatica adelaida" alt="Adelaida 5">
+                </div>
+            </section>
+
+            <section class="escena">
+                <div class="cuadro-texto"><p>La nominación a los premios Goya se basa en un proceso a través de la votación de los miembros de la Academia...</p></div>
+                <div class="capa-imagenes">
+                    <img src="Decorado_Escena6.png" class="img-estatica decorado-continuo" alt="Decorado 6 Continuo">
+                    <img src="Adelaida_Escena6.png" class="img-estatica adelaida" alt="Adelaida 6">
+                </div>
+            </section>
+
+            <section class="escena">
+                <div class="cuadro-texto"><p>Adelaida ha ganado el premio de la Academia. Es la prueba documental de haber alcanzado la cima.</p></div>
+                <div class="capa-imagenes">
+                    <img src="Decorado_Escena7.png" class="img-estatica decorado-continuo" alt="Decorado 7 Continuo">
+                    <img src="Adelaida_Escena7.png" class="img-estatica adelaida" alt="Adelaida 7">
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const mural = document.querySelector('.mural-completo');
+
+            let movimientoCamara = gsap.to(mural, {
+                x: () => -(mural.scrollWidth - window.innerWidth),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".visor-camara",
+                    start: "top top",
+                    end: () => "+=" + mural.scrollWidth, 
+                    scrub: 1,
+                    pin: true, 
+                    invalidateOnRefresh: true
+                }
+            });
+
+            gsap.utils.toArray(".escena").forEach(escena => {
+                const texto = escena.querySelector(".cuadro-texto");
+                gsap.to(texto, {
+                    opacity: 1,
+                    y: 0, 
+                    duration: 0.8,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: escena,
+                        containerAnimation: movimientoCamara,
+                        start: "left 65%", 
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
